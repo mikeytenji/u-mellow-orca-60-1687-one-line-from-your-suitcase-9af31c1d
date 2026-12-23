@@ -9,6 +9,7 @@ const outDir = envDir ? (isAbsolute(envDir) ? envDir : join(process.cwd(), envDi
 if (line.length < 1 || line.length > 160) throw new Error("line length out of range");
 if (line.trim().length === 0) throw new Error("line is whitespace only");
 if (line !== line.trim()) throw new Error("line has surrounding whitespace");
+for (const ch of line) { const n = ch.codePointAt(0) as number; if ((n < 32 && n !== 9) || n === 127) throw new Error("line has control characters"); }
 if (line.includes(String.fromCharCode(10)) || line.includes(String.fromCharCode(13))) throw new Error("line must be a single line");
 
 mkdirSync(outDir, { recursive: true });
