@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { isAbsolute, join } from "node:path";
 
-const line = `Security knew everything inside me in four minutes. You've been home six days and still call me "later."`;
+const line = "You unzipped me six inches for the charger and called that unpacking.";
 
 const envDir = process.env.MAKEFUN_OUTPUT_DIR;
 const outDir = envDir ? (isAbsolute(envDir) ? envDir : join(process.cwd(), envDir)) : "/output";
